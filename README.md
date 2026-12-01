@@ -1,30 +1,33 @@
 # TRUE
 
-A compact, dark Luau editor for Windows with a custom WPF interface.
+TRUE is a compact, dark Windows desktop workspace for writing and organizing Luau scripts.
 
 ## Current status
 
-The initial development build includes:
+The first WPF interface foundation includes:
 - Fixed-size custom window and title bar
 - Compact left navigation
-- Dashboard with version and developer information
-- Luau editor powered by AvalonEdit
-- Open, save, and clear local script files
+- Dashboard with version, update, project and developer information
+- Luau text editor with line numbers
+- Local open, save and clear actions
+- Scripts and Settings pages
 - Lightweight page transitions
-- Minimal dark theme with restrained grey dividers
+
+## Requirements
+
+- Windows 10 or Windows 11
+- .NET 8 SDK
 
 ## Build
 
-Requirements: Windows 10/11 and .NET 8 SDK.
+Open `TRUE.sln` in Visual Studio 2022, or run:
 
 ```powershell
-dotnet restore TRUE/TRUE.csproj
-dotnet build TRUE/TRUE.csproj -c Release
-dotnet run --project TRUE/TRUE.csproj
+dotnet build TRUE.sln -c Release
 ```
 
 ## Roblox workflow
 
-TRUE currently edits and manages local Luau files. It does not inject code into the Roblox client or bypass Roblox protections. Any future execution feature will use an explicitly supported Roblox Studio integration, such as a Studio plugin.
+The current application is an interface and local editor foundation. It does not inject into, attach to, or execute code inside the Roblox game client. Future Roblox integration should use supported Roblox Studio workflows, such as a Studio plugin or other documented interfaces.
 
 Developer: FlazionX
