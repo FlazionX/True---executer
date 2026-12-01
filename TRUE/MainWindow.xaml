@@ -1,0 +1,86 @@
+<Window x:Class="TRUE.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:avalon="http://icsharpcode.net/sharpdevelop/avalonedit" Title="TRUE" Width="1000" Height="660" MinWidth="1000" MinHeight="660" MaxWidth="1000" MaxHeight="660" ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="False" Background="{StaticResource WindowBg}" Foreground="{StaticResource TextMain}" FontFamily="Segoe UI Variable Text" FontSize="13" Loaded="Window_Loaded">
+  <Border BorderBrush="#383838" BorderThickness="1" CornerRadius="10" Background="{StaticResource WindowBg}">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="*"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="#141414" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" CornerRadius="9,9,0,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid Margin="15,0,10,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="23" Height="23" CornerRadius="6" Background="#EDEDED" Margin="0,0,9,0">
+              <TextBlock Text="T" Foreground="#111111" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="TRUE" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" LetterSpacing="1"/>
+            <TextBlock Text="  /  EXECUTOR" Foreground="{StaticResource TextMuted}" FontSize="10" VerticalAlignment="Center" Margin="8,2,0,0"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Width="34" Height="28" Padding="0" Background="Transparent" BorderThickness="0" Click="Minimize_Click" ToolTip="Minimize"><TextBlock Text="—" FontSize="14"/></Button>
+            <Button Width="34" Height="28" Padding="0" Background="Transparent" BorderThickness="0" Click="Close_Click" ToolTip="Close"><TextBlock Text="×" FontSize="19"/></Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" Margin="12">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="166"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#151515" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="9">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top">
+              <TextBlock Text="WORKSPACE" Foreground="#777777" FontSize="9" FontWeight="SemiBold" Margin="8,8,0,10"/>
+              <Button x:Name="DashboardNav" Content="⌂   Dashboard" HorizontalContentAlignment="Left" Background="#292929" BorderBrush="#393939" Margin="0,0,0,5" Click="Dashboard_Click"/>
+              <Button x:Name="ExecuteNav" Content="&gt;_   Execute" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" Margin="0,0,0,5" Click="Execute_Click"/>
+              <Button x:Name="ScriptsNav" Content="▤   Scripts" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" Margin="0,0,0,5" Click="Scripts_Click"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+              <Border Height="1" Background="{StaticResource Line}" Margin="4,8,4,10"/>
+              <Button x:Name="SettingsNav" Content="⚙   Settings" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" Click="Settings_Click"/>
+              <TextBlock Text="TRUE  ·  1.0.0" Foreground="#696969" FontSize="10" Margin="9,14,0,3"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <Grid Grid.Column="2">
+          <Grid x:Name="DashboardPage" Opacity="1">
+            <StackPanel>
+              <TextBlock Text="Dashboard" FontSize="23" FontWeight="SemiBold"/>
+              <TextBlock Text="A clean workspace for your Luau scripts." Foreground="{StaticResource TextMuted}" Margin="0,4,0,18"/>
+              <Grid Height="112">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="15">
+                  <StackPanel><TextBlock Text="LATEST UPDATE" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/><TextBlock Text="TRUE 1.0.0" FontSize="19" FontWeight="SemiBold" Margin="0,12,0,3"/><TextBlock Text="Initial release" Foreground="{StaticResource TextMuted}" FontSize="11"/></StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="15">
+                  <StackPanel><TextBlock Text="DEVELOPER" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/><TextBlock Text="FlazionX" FontSize="19" FontWeight="SemiBold" Margin="0,12,0,3"/><TextBlock Text="TRUE project" Foreground="{StaticResource TextMuted}" FontSize="11"/></StackPanel>
+                </Border>
+              </Grid>
+              <Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="15" Margin="0,12,0,0">
+                <StackPanel><TextBlock Text="PROJECT INFORMATION" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/><TextBlock Text="Welcome to TRUE" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,4"/><TextBlock Text="A lightweight Luau editor with a compact interface and a focused workflow." Foreground="#B0B0B0" FontSize="11" TextWrapping="Wrap"/><Button Content="Open editor" HorizontalAlignment="Left" Margin="0,14,0,0" Click="Execute_Click"/></StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+          <Grid x:Name="ExecutePage" Visibility="Collapsed" Opacity="0">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid Margin="0,0,0,10">
+              <StackPanel><TextBlock Text="Execute" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="Write and manage Luau files" Foreground="{StaticResource TextMuted}" Margin="0,3,0,0"/></StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button Content="Open" Margin="0,0,6,0" Click="Open_Click"/><Button Content="Save" Margin="0,0,6,0" Click="Save_Click"/><Button Content="Clear" Click="Clear_Click"/>
+              </StackPanel>
+            </Grid>
+            <Border Grid.Row="1" Background="#0D0D0D" BorderBrush="#353535" BorderThickness="1" CornerRadius="8" Padding="8">
+              <avalon:TextEditor x:Name="CodeEditor" ShowLineNumbers="True" FontFamily="Cascadia Code" FontSize="13" Foreground="#E2E2E2" Background="#0D0D0D" LineNumbersForeground="#666666" WordWrap="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Padding="5" />
+            </Border>
+            <Grid Grid.Row="2" Margin="0,10,0,0">
+              <TextBlock x:Name="EditorStatus" Text="Ready" Foreground="{StaticResource TextMuted}" FontSize="10" VerticalAlignment="Center"/>
+              <TextBlock Text="Execution is provided through a supported Roblox Studio workflow." Foreground="#777777" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+          </Grid>
+          <Grid x:Name="ScriptsPage" Visibility="Collapsed" Opacity="0">
+            <StackPanel><TextBlock Text="Scripts" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="Your local Luau files" Foreground="{StaticResource TextMuted}" Margin="0,4,0,18"/><Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="16"><StackPanel><TextBlock Text="No recent files" FontSize="14" FontWeight="SemiBold"/><TextBlock Text="Open or save a .lua / .luau file to get started." Foreground="{StaticResource TextMuted}" FontSize="11" Margin="0,5,0,0"/><Button Content="Open a script" HorizontalAlignment="Left" Margin="0,13,0,0" Click="Open_Click"/></StackPanel></Border></StackPanel>
+          </Grid>
+          <Grid x:Name="SettingsPage" Visibility="Collapsed" Opacity="0">
+            <StackPanel><TextBlock Text="Settings" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="A few essentials. No clutter." Foreground="{StaticResource TextMuted}" Margin="0,4,0,18"/><Border Background="{StaticResource PanelBg}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="15"><StackPanel><TextBlock Text="INTERFACE" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="SemiBold"/><CheckBox x:Name="MotionToggle" Content="Enable subtle interface motion" IsChecked="True" Foreground="{StaticResource TextMain}" Margin="0,13,0,0"/><TextBlock Text="The editor itself stays still while navigating." Foreground="{StaticResource TextMuted}" FontSize="10" Margin="0,5,0,0"/></StackPanel></Border></StackPanel>
+          </Grid>
+        </Grid>
+      </Grid>
+      <Border Grid.Row="2" Background="#141414" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" CornerRadius="0,0,9,9">
+        <Grid Margin="14,0"><TextBlock Text="TRUE" Foreground="#777777" FontSize="9" VerticalAlignment="Center"/><TextBlock Text="Local editor · Roblox Studio workflow" Foreground="#777777" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
