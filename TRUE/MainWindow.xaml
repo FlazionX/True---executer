@@ -9,7 +9,7 @@
             <Border Width="23" Height="23" CornerRadius="6" Background="#EDEDED" Margin="0,0,9,0">
               <TextBlock Text="T" Foreground="#111111" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <TextBlock Text="TRUE" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" LetterSpacing="1"/>
+            <TextBlock Text="TRUE" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
             <TextBlock Text="  /  EXECUTOR" Foreground="{StaticResource TextMuted}" FontSize="10" VerticalAlignment="Center" Margin="8,2,0,0"/>
           </StackPanel>
           <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
