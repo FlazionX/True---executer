@@ -2,6 +2,7 @@ using Microsoft.Win32;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 
 namespace TRUE;
@@ -30,28 +31,24 @@ public partial class MainWindow : Window
     {
         var target = _pages.First(p => p.Name == name);
         foreach (var page in _pages)
-        {
             page.View.Visibility = page.Name == name ? Visibility.Visible : Visibility.Collapsed;
-            if (page.Name == name && AnimationsToggle?.IsChecked == true)
-            {
-                page.View.Opacity = 0;
-                var fade = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150))
-                { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
-                page.View.BeginAnimation(OpacityProperty, fade);
-            }
-        }
+
         _activePage = name;
-        SetActiveNavigation(target.Button);
+        ResetNavigation();
+        if (AnimationsToggle?.IsChecked == true)
+        {
+            target.View.Opacity = 0;
+            target.View.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160))
+            {
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+            });
+        }
     }
 
-    private static void SetActiveNavigation(System.Windows.Controls.Button active)
+    private void SetActiveNavigation(System.Windows.Controls.Button active)
     {
-        foreach (var button in new[] { active })
-        {
-            button.Background = new System.Windows.Media.SolidColorBrush(
-                System.Windows.Media.Color.FromRgb(39, 39, 39));
-            button.Foreground = System.Windows.Media.Brushes.White;
-        }
+        active.Background = new SolidColorBrush(Color.FromRgb(39, 39, 39));
+        active.Foreground = Brushes.White;
     }
 
     private void ResetNavigation()
@@ -59,8 +56,7 @@ public partial class MainWindow : Window
         foreach (var page in _pages)
         {
             page.Button.ClearValue(BackgroundProperty);
-            page.Button.Foreground = new System.Windows.Media.SolidColorBrush(
-                System.Windows.Media.Color.FromRgb(167, 167, 167));
+            page.Button.Foreground = new SolidColorBrush(Color.FromRgb(167, 167, 167));
         }
         SetActiveNavigation(_pages.First(p => p.Name == _activePage).Button);
     }
@@ -76,7 +72,7 @@ public partial class MainWindow : Window
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
-    private void Maximize_Click(object sender, RoutedEventArgs e) { /* Fixed-size window: maximize intentionally disabled. */ }
+    private void Maximize_Click(object sender, RoutedEventArgs e) { }
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void Website_Click(object sender, RoutedEventArgs e)
@@ -93,8 +89,7 @@ public partial class MainWindow : Window
     private void UpdateLineNumbers()
     {
         if (CodeEditor is null || LineNumbers is null) return;
-        var count = Math.Max(1, CodeEditor.LineCount);
-        LineNumbers.Text = string.Join(Environment.NewLine, Enumerable.Range(1, count));
+        LineNumbers.Text = string.Join(Environment.NewLine, Enumerable.Range(1, Math.Max(1, CodeEditor.LineCount)));
     }
 
     private void OpenScript_Click(object sender, RoutedEventArgs e)
