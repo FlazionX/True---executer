@@ -14,6 +14,13 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Restore
-        run: dotnet restore TRUE/TRUE.csproj
+        run: dotnet restore TRUE.sln
       - name: Build
-        run: dotnet build TRUE/TRUE.csproj --configuration Release --no-restore
+        run: dotnet build TRUE.sln --configuration Release --no-restore
+      - name: Publish portable app
+        run: dotnet publish src/TRUE/TRUE.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: TRUE-win-x64
+          path: publish/
